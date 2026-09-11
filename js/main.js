@@ -1,5 +1,8 @@
 /* Elektrotechnik Wohner — main.js */
 
+// Lebenszeichen: ohne dieses Flag nimmt der Head nach 3 s das Verstecken zurueck.
+window.__wohner = true;
+
 // Mobile burger menu
 const burger = document.getElementById('burger');
 if (burger) {
@@ -21,6 +24,9 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+// Sicherheitsnetz: klemmt der Observer (alte Engine, Hintergrund-Tab), ist die
+// Seite nach 3 s trotzdem sichtbar — lieber ohne Animation als leer.
+setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(r => r.classList.add('in')), 3000);
 
 // Filter tabs (references gallery on home)
 document.querySelectorAll('.filter-tabs').forEach(group => {
