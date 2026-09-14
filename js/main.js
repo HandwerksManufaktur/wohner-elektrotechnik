@@ -22,11 +22,15 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+// 🔴 Grosszuegig vorladen (Noah, 14.09.2026: „unter der Sektion ist einfach weiss"):
+// mit threshold 0.1 und -60px loeste der Observer erst aus, wenn der Block schon im
+// Bild war — bei zuegigem Scrollen (in Safari gemessen: 4 Bloecke gleichzeitig) sieht
+// man dann Weiss. Jetzt ist alles sichtbar, BEVOR es in den Sichtbereich kommt.
+}, { threshold: 0, rootMargin: '400px 0px 400px 0px' });
 document.querySelectorAll('.reveal').forEach(r => io.observe(r));
 // Sicherheitsnetz: klemmt der Observer (alte Engine, Hintergrund-Tab), ist die
 // Seite nach 3 s trotzdem sichtbar — lieber ohne Animation als leer.
-setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(r => r.classList.add('in')), 3000);
+setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(r => r.classList.add('in')), 1200);
 
 // Filter tabs (references gallery on home)
 document.querySelectorAll('.filter-tabs').forEach(group => {
