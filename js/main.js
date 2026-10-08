@@ -195,7 +195,7 @@ if (testiBtn) {
   banner.innerHTML = `
     <span class="cookie-banner__text">
       Diese Website verwendet ausschließlich technisch notwendige Cookies.
-      Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
+      Weitere Informationen finden Sie in unserer <a href="datenschutz">Datenschutzerklärung</a>.
     </span>
     <div class="cookie-banner__actions">
       <button class="cookie-banner__accept" id="cookieAccept">Verstanden</button>
