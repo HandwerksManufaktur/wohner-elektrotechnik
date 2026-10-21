@@ -826,7 +826,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ============ APPLE-DESIGNREGELN (Tippziele, Druck-Feedback, Bewegung) ============ */
 /* Tippziele >= 44 px, ohne das Layout aufzublaehen (Negativrand gleicht die Hoehe aus) */
-.nav__cta { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 981px) { .nav__cta { display: inline-flex; align-items: center; min-height: 44px; } }
 .nav__burger { width: 44px; height: 44px; }
 .service__link { min-height: 44px; margin-block: -13px; }
 .filter-tab { min-height: 44px; }
